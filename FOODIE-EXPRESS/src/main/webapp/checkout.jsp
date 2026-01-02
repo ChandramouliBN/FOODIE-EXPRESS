@@ -102,7 +102,7 @@
         </div>
 
         <!-- Order summary -->
-        <div class="summary-card">
+        <!-- <div class="summary-card">
             <h3 class="summary-title">Order Summary</h3>
 
             <div class="summary-details">
@@ -123,7 +123,7 @@
                     <span>₹0</span>
                 </div>
             </div>
-        </div>
+        </div> -->
 
     </div>
      </div>
