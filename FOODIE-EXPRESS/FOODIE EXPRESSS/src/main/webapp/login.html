@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie Express | Premium Food Delivery</title>
+    <link rel="stylesheet" href="login_style.css">
+</head>
+
+<body>
+    <div class="blob-c">
+        <div class="shape-blob one"></div>
+        <div class="shape-blob two"></div>
+        <div class="shape-blob three"></div>
+        <div class="shape-blob four"></div>
+    </div>
+
+    <div class="login-container">
+        <div class="login-header">
+            <h2>Sign In</h2>
+        </div>
+
+        <div id="error-message" class="error-message"></div>
+
+        <form id="login-form" action="callLoginServlet">
+            <div class="input-group">
+                <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+            <div class="input-group">
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+
+            <div class="actions">
+                <a href="#">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+
+            <div class="signup-link">
+                Don't have an account? <a href="Register.html">Register Now</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function (event) {
+            event.preventDefault();
+            const formData = new FormData(this);
+            const errorMessage = document.getElementById('error-message');
+            errorMessage.style.display = 'none';
+
+            fetch('callLoginServlet', {
+                method: 'POST',
+                body: new URLSearchParams(formData)
+            })
+                .then(response => response.text())
+                .then(data => {
+                    if (data.includes("successful")) {
+                        errorMessage.className = 'error-message success';
+                        errorMessage.textContent = "Login Successful! Redirecting...";
+                        errorMessage.style.display = 'block';
+                        // The redirect should probably go to a servlet that loads restaurants
+                        setTimeout(() => window.location.href = 'rest', 1000);
+                    } else {
+                        errorMessage.className = 'error-message error';
+                        errorMessage.textContent = data;
+                        errorMessage.style.display = 'block';
+                    }
+                })
+                .catch(error => {
+                    errorMessage.className = 'error-message error';
+                    errorMessage.textContent = "Connection error. Please try again.";
+                    errorMessage.style.display = 'block';
+                });
+        });
+    </script>
+</body>
+
+</html>

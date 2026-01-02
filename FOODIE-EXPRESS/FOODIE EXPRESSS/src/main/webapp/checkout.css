@@ -1,0 +1,61 @@
+/* =========================================================
+   Checkout Form Enhancements (extends cart.css)
+   ========================================================= */
+
+/* Slightly reduce checkout form width */
+.checkout-form {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+/* Field sizing & comfort */
+.checkout-form input,
+.checkout-form select,
+.checkout-form textarea {
+    width: 100%;
+    padding: 16px 18px;
+    margin-top: 8px;
+
+    border-radius: 16px;
+    line-height: 1.6;
+
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+
+    font-size: 1.05rem;
+    outline: none;
+}
+
+/* Textarea height */
+.checkout-form textarea {
+    min-height: 130px;
+    resize: none;
+}
+
+/* Focus effect */
+.checkout-form input:focus,
+.checkout-form select:focus,
+.checkout-form textarea:focus {
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.09);
+}
+
+/* Label spacing */
+.checkout-form label {
+    display: block;
+    margin-top: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* Slight spacing before button */
+.checkout-form .checkout-btn {
+    margin-top: 28px;
+}
+
+/* Placeholder color */
+.checkout-form input::placeholder,
+.checkout-form textarea::placeholder {
+    color: var(--text-secondary);
+}

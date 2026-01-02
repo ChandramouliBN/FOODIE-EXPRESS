@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Foodie Express | Create Account</title>
+    <link rel="stylesheet" href="register_style.css">
+</head>
+
+<body>
+    <div class="blob-c">
+        <div class="shape-blob one"></div>
+        <div class="shape-blob two"></div>
+        <div class="shape-blob three"></div>
+        <div class="shape-blob four"></div>
+    </div>
+
+    <div class="register-container">
+        <div class="login-header">
+            <h2>Create Account</h2>
+        </div>
+
+        <div id="error-message" class="error-message"></div>
+
+        <form id="register-form" action="RegisterServlet" method="post">
+            <div class="input-group">
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+                <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+            <div class="input-group">
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+            <div class="input-group">
+                <select name="role" required>
+                    <option value="" disabled selected>Select Role</option>
+                    <option value="customer">Customer</option>
+                    <option value="restaurant_owner">Restaurant Owner</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <textarea name="address" placeholder="Address" rows="3" required></textarea>
+            </div>
+
+            <button type="submit" class="login-btn">Register</button>
+
+            <div class="signup-link">
+                Already have an account? <a href="login.html">Login</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('register-form').addEventListener('submit', function (event) {
+            event.preventDefault();
+            const formData = new FormData(this);
+            const errorMessage = document.getElementById('error-message');
+            errorMessage.style.display = 'white';
+
+            fetch('RegisterServlet', {
+                method: 'POST',
+                body: new URLSearchParams(formData)
+            })
+                .then(response => response.text())
+                .then(data => {
+                    if (data.includes("Success")) {
+                        errorMessage.className = 'error-message success';
+                        errorMessage.textContent = "Account created! Redirecting to login...";
+                        errorMessage.style.display = 'block';
+                        setTimeout(() => window.location.href = 'login.html', 1500);
+                    } else {
+                        errorMessage.className = 'error-message error';
+                        errorMessage.textContent = data;
+                        errorMessage.style.display = 'block';
+                    }
+                })
+                .catch(error => {
+                    errorMessage.className = 'error-message error';
+                    errorMessage.textContent = "Something went wrong. Please try again.";
+                    errorMessage.style.display = 'block';
+                });
+        });
+    </script>
+</body>
+
+</html>
